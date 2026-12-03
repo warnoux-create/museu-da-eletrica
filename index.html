@@ -89,17 +89,35 @@
 </header>
 
 <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 no-print">
-  <section class="mb-10 sm:mb-12">
-    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-border font-mono text-xs text-electric mb-4">
-      <span class="w-2 h-2 rounded-full bg-electric animate-pulse"></span>
-      <span>PROJETO DE EXTENSÃO · UERJ</span>
+  <section class="mb-10 sm:mb-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+    <div class="flex-1">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-border font-mono text-xs text-electric mb-4">
+        <span class="w-2 h-2 rounded-full bg-electric animate-pulse"></span>
+        <span>PROJETO DE EXTENSÃO · UERJ</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-4">
+        Museu da <span class="text-electric">Elétrica</span>
+      </h1>
+      <p class="text-base sm:text-lg text-muted max-w-3xl leading-relaxed">
+        Um passeio pela história da engenharia elétrica e dos sistemas de potência através de componentes, isoladores e dispositivos de proteção que marcaram épocas. Explore o acervo catalogado abaixo ou escaneie o QR code ao lado de cada peça na exposição física.
+      </p>
     </div>
-    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-4">
-      Museu da <span class="text-electric">Elétrica</span>
-    </h1>
-    <p class="text-base sm:text-lg text-muted max-w-3xl leading-relaxed">
-      Um passeio pela história da engenharia elétrica e dos sistemas de potência através de componentes, isoladores e dispositivos de proteção que marcaram épocas. Explore o acervo catalogado abaixo ou escaneie o QR code ao lado de cada peça na exposição física.
-    </p>
+
+    <div class="p-4 sm:p-5 rounded-2xl bg-surface/90 border border-electric/35 flex items-center gap-4 shrink-0 lg:max-w-sm shadow-xl">
+      <div id="hero-site-qrcode" class="w-24 h-24 bg-white p-2 rounded-xl shrink-0 flex items-center justify-center"></div>
+      <div class="min-w-0 flex-1 space-y-2">
+        <div class="font-mono text-[11px] uppercase tracking-wider text-electric font-semibold">QR Code do Site Geral</div>
+        <p class="text-xs text-muted leading-snug">Acesse o catálogo completo direto no celular:</p>
+        <div class="flex flex-wrap gap-2 pt-0.5">
+          <button id="btn-copy-site-link" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-bg hover:bg-surfaceHover border border-border text-[11px] font-mono text-white transition-colors cursor-pointer">
+            <span>Copiar URL</span>
+          </button>
+          <button id="btn-download-site-qr" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-electric text-bg font-semibold text-[11px] font-mono hover:brightness-110 transition-all cursor-pointer">
+            <span>Baixar PNG</span>
+          </button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="space-y-4 mb-6" aria-label="Filtros do acervo">
@@ -223,8 +241,8 @@
   <div id="qr-modal-panel" class="bg-surface border border-border rounded-2xl max-w-6xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
     <div class="flex flex-wrap items-center justify-between gap-4 px-5 py-4 border-b border-border bg-bg/80 no-print">
       <div>
-        <h2 id="qr-sheet-title" class="text-lg sm:text-xl font-bold text-white">Etiquetas QR Code · Acervo Completo (110 Peças)</h2>
-        <p class="text-xs text-muted">Cada código aponta para <code class="text-electric font-mono">?id=XXX</code> abrindo automaticamente a ficha da peça.</p>
+        <h2 id="qr-sheet-title" class="text-lg sm:text-xl font-bold text-white">Etiquetas QR Code · Site Geral + Acervo (110 Peças)</h2>
+        <p class="text-xs text-muted">Inclui a etiqueta principal do catálogo completo e as etiquetas individuais (<code class="text-electric font-mono">?id=XXX</code>).</p>
       </div>
       <div class="flex items-center gap-2">
         <button id="btn-print-qrs" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-electric text-bg font-semibold text-xs sm:text-sm hover:brightness-110 transition-all cursor-pointer">
@@ -254,6 +272,8 @@
 </div>
 
 <script>
+const SITE_GITHUB_URL = "https://warnoux-create.github.io/museu-da-eletrica/";
+
 const EQUIPAMENTOS = [
   { id: "001", nome: "Mostruário Didático: Isolador de Pino com Laço Pré-Formado", categoria: "Isoladores", ano: "Década de 1990", fabricante: "PLP Brasil", descricao: "Conjunto expositor didático montado sobre base de madeira com placa institucional da PLP Brasil ('Desempenho com garantia de qualidade').\nApresenta um isolador pilar/pino de porcelana vitrificada marrom de três saias acoplado a um trecho de cabo condutor protegido e fixado por amarração helicoidal pré-formada, demonstrando a técnica moderna de ancoragem em redes aéreas de distribuição." },
   { id: "002", nome: "Isolador Bastão Polimérico de Suspensão/Ancoragem", categoria: "Isoladores", ano: "Década de 2000", fabricante: "Não identificado", descricao: "Isolador composto (polimérico) de longo alcance utilizado em linhas de transmissão e distribuição de média e alta tensão.\nPossui núcleo estrutural em fibra de vidro revestido por 18 aletas (saias) de borracha de silicone cinza para aumento da distância de escoamento, com ferragem superior tipo bola (ball) e inferior tipo garfo (clevis) com contrapino. Apresenta desgaste natural nas saias inferiores." },
@@ -394,6 +414,16 @@ const contadorEl = document.getElementById("contador");
 const buscaEl = document.getElementById("busca");
 const emptyStateEl = document.getElementById("empty-state");
 
+function getBaseSiteURL() {
+  if (window.location.protocol.startsWith("http")) {
+    const url = new URL(window.location.href);
+    url.search = "";
+    url.hash = "";
+    return url.toString();
+  }
+  return SITE_GITHUB_URL;
+}
+
 function buildQRCodeSVG(text, cellSize = 3) {
   try {
     const qr = qrcode(0, 'M');
@@ -406,9 +436,52 @@ function buildQRCodeSVG(text, cellSize = 3) {
 }
 
 function getItemShareURL(id) {
-  const url = new URL(window.location.href);
+  const url = new URL(getBaseSiteURL());
   url.searchParams.set("id", id);
   return url.toString();
+}
+
+function downloadSiteQRCodePNG() {
+  try {
+    const qr = qrcode(0, 'M');
+    qr.addData(getBaseSiteURL());
+    qr.make();
+    const moduleCount = qr.getModuleCount();
+    const scale = 12;
+    const margin = 4 * scale;
+    const size = moduleCount * scale + margin * 2;
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = "#000000";
+    for (let r = 0; r < moduleCount; r++) {
+      for (let c = 0; c < moduleCount; c++) {
+        if (qr.isDark(r, c)) {
+          ctx.fillRect(margin + c * scale, margin + r * scale, scale, scale);
+        }
+      }
+    }
+    const link = document.createElement("a");
+    link.download = "qrcode-museu-da-eletrica-uerj.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+    showToast("QR Code do site baixado em PNG!");
+  } catch (e) {
+    showToast("Não foi possível gerar a imagem PNG.");
+  }
+}
+
+function copyTextToClipboard(text, successMsg) {
+  const tempInput = document.createElement("textarea");
+  tempInput.value = text;
+  document.body.appendChild(tempInput);
+  tempInput.select();
+  try { document.execCommand("copy"); showToast(successMsg); }
+  catch (err) { showToast("Não foi possível copiar o link."); }
+  document.body.removeChild(tempInput);
 }
 
 function renderChips() {
@@ -520,7 +593,7 @@ function openItemModal(id, updateHistory = true) {
   modal.classList.add("flex");
   document.body.style.overflow = "hidden";
 
-  if (updateHistory) {
+  if (updateHistory && window.location.protocol.startsWith("http")) {
     const url = new URL(window.location.href);
     url.searchParams.set("id", item.id);
     window.history.replaceState({}, "", url);
@@ -532,14 +605,29 @@ function closeItemModal() {
   modal.classList.add("hidden");
   modal.classList.remove("flex");
   document.body.style.overflow = "";
-  const url = new URL(window.location.href);
-  url.searchParams.delete("id");
-  window.history.replaceState({}, "", url);
+  if (window.location.protocol.startsWith("http")) {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("id");
+    window.history.replaceState({}, "", url);
+  }
 }
 
 function openQRSheetModal() {
   const container = document.getElementById("qr-grid-container");
-  container.innerHTML = EQUIPAMENTOS.map(item => `
+  const generalSiteCard = `
+    <div class="qr-label-card p-4 rounded-xl bg-bg border-2 border-electric flex items-center gap-4">
+      <div class="w-24 h-24 bg-white p-1.5 rounded-lg shrink-0 flex items-center justify-center">${buildQRCodeSVG(getBaseSiteURL(), 3)}</div>
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="px-2 py-0.5 rounded bg-electric text-bg font-mono font-bold text-xs">ACERVO GERAL</span>
+          <span class="font-mono text-[10px] uppercase text-muted truncate">UERJ</span>
+        </div>
+        <h3 class="font-bold text-sm text-white leading-snug line-clamp-2 mb-1">Museu da Elétrica · Catálogo Completo</h3>
+        <p class="font-mono text-[11px] text-muted truncate">Acesso à página inicial (${EQUIPAMENTOS.length} peças)</p>
+      </div>
+    </div>`;
+
+  const itemsCards = EQUIPAMENTOS.map(item => `
     <div class="qr-label-card p-4 rounded-xl bg-bg border border-border flex items-center gap-4">
       <div class="w-24 h-24 bg-white p-1.5 rounded-lg shrink-0 flex items-center justify-center">${buildQRCodeSVG(getItemShareURL(item.id), 3)}</div>
       <div class="min-w-0 flex-1">
@@ -551,6 +639,8 @@ function openQRSheetModal() {
         <p class="font-mono text-[11px] text-muted truncate">${item.categoria} · ${item.ano}</p>
       </div>
     </div>`).join("");
+
+  container.innerHTML = generalSiteCard + itemsCards;
 
   const backdrop = document.getElementById("qr-modal-backdrop");
   backdrop.classList.remove("hidden");
@@ -578,13 +668,7 @@ function showToast(msg) {
 function copyCurrentItemLink() {
   if (currentModalIndex < 0) return;
   const item = EQUIPAMENTOS[currentModalIndex];
-  const tempInput = document.createElement("textarea");
-  tempInput.value = getItemShareURL(item.id);
-  document.body.appendChild(tempInput);
-  tempInput.select();
-  try { document.execCommand("copy"); showToast(`Link da peça #${item.id} copiado!`); }
-  catch (err) { showToast("Não foi possível copiar o link."); }
-  document.body.removeChild(tempInput);
+  copyTextToClipboard(getItemShareURL(item.id), `Link da peça #${item.id} copiado!`);
 }
 
 buscaEl.addEventListener("input", (e) => { searchQuery = e.target.value; applyFilters(); });
@@ -595,6 +679,8 @@ document.getElementById("item-modal").addEventListener("click", (e) => { if (e.t
 document.getElementById("btn-prev-item").addEventListener("click", () => { openItemModal(EQUIPAMENTOS[(currentModalIndex - 1 + EQUIPAMENTOS.length) % EQUIPAMENTOS.length].id); });
 document.getElementById("btn-next-item").addEventListener("click", () => { openItemModal(EQUIPAMENTOS[(currentModalIndex + 1) % EQUIPAMENTOS.length].id); });
 document.getElementById("btn-copy-link").addEventListener("click", copyCurrentItemLink);
+document.getElementById("btn-copy-site-link").addEventListener("click", () => copyTextToClipboard(getBaseSiteURL(), "Link do site principal copiado!"));
+document.getElementById("btn-download-site-qr").addEventListener("click", downloadSiteQRCodePNG);
 document.getElementById("btn-open-qr-sheet").addEventListener("click", openQRSheetModal);
 document.getElementById("btn-close-qr-sheet").addEventListener("click", closeQRSheetModal);
 document.getElementById("qr-modal-backdrop").addEventListener("click", (e) => { if (e.target.id === "qr-modal-backdrop") closeQRSheetModal(); });
@@ -609,6 +695,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 window.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("hero-site-qrcode").innerHTML = buildQRCodeSVG(getBaseSiteURL(), 3);
   renderChips();
   applyFilters();
   const requestedId = new URLSearchParams(window.location.search).get("id");
